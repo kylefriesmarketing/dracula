@@ -261,6 +261,13 @@ kbd{font-family:var(--sans);font-size:.85em;background:#1c1013;border:1px solid 
 #node-text em{color:#fff;font-style:italic}
 #node-text .doc-quote{display:block;margin:.5em 0 .5em 1.1em;padding-left:.9em;
   border-left:2px solid rgba(179,31,43,.4);color:var(--bone-dim);font-style:italic}
+/* origin portraits on the Editor-selection screen */
+.origin-portraits{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 14px}
+.origin-portraits figure{width:92px;text-align:center}
+.origin-portraits img{width:92px;height:92px;object-fit:cover;border-radius:5px;border:1px solid var(--line);
+  filter:saturate(.82) contrast(1.1) brightness(.95);box-shadow:0 5px 16px rgba(0,0,0,.55)}
+.origin-portraits figcaption{font-family:var(--sans);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--bone-dim);margin-top:5px}
 #choices{display:flex;flex-direction:column;gap:9px;margin-top:20px}
 .choice{font-family:var(--serif);font-size:16px;text-align:center;
   background:linear-gradient(180deg,rgba(27,13,16,.88),rgba(12,6,8,.88));
