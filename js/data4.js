@@ -87,6 +87,7 @@ rk_corrupt1:{ region:'castle', narrator:'redink', day:11, phase:'night', title:'
       req:(S)=>S.stats.insight>=1, corrupt:4, faith:1, canon:{threshold:'rule'}, fx:S=>S.flags.restored_threshold=1, go:'m_whitby' },
     { t:'Seal the page unread-further. Do not engage the red at all tonight; wax it shut and lose the use of anything inside it until you understand it.', pre:'conceal · seal it', cls:'share',
       req:(S)=>S.stats.will>=1, faith:1, fx:S=>{S.flags.page_castle_sealed=1;}, go:'m_whitby' },
+    { t:'DRINK the memory. The verb is still wet. Put your tongue to the red and go down into whatever the ink remembers — a real advantage, and a deep taint, and his voice for company.', pre:'✦ blood memory · enter the red', cls:'blood', go:'bm_castle' },
   ]},
 rk_corrupt2:{ region:'whitby', narrator:'redink', day:17, phase:'night', title:'Omission',
   fxEnter:S=>{ if(!S.dossier.docs.doc_erased) S.dossier.docs.doc_erased={scope:'shared',leaks:false}; },
@@ -102,6 +103,7 @@ rk_corrupt2:{ region:'whitby', narrator:'redink', day:17, phase:'night', title:'
       req:(S)=>S.stats.insight>=2, corrupt:5, mercy:1, fx:S=>S.flags.witness_saved=1, go:'s_lucy_open' },
     { t:'Seal the telegram. You cannot restore what you cannot verify tonight; protect the page and go on without the witness for now.', pre:'conceal · seal it', cls:'share',
       req:(S)=>S.stats.will>=1, fx:S=>S.flags.page_whitby_sealed=1, go:'s_lucy_open' },
+    { t:'DRINK the memory. Where the name was lifted, the paper is stained; taste the stain and ride it back to the deck of the Demeter — see the crossing from the wrong side of it.', pre:'✦ blood memory · enter the red', cls:'blood', go:'bm_demeter' },
   ]},
 rk_corrupt3:{ region:'dossier', narrator:'redink', day:28, phase:'night', title:'Impersonation',
   fxEnter:S=>{ if(!S.dossier.docs.doc_minahand) S.dossier.docs.doc_minahand={scope:'shared',leaks:false}; },
@@ -117,6 +119,7 @@ rk_corrupt3:{ region:'dossier', narrator:'redink', day:28, phase:'night', title:
       req:(S)=>S.stats.insight>=2||S.stats.will>=2, corrupt:5, will:1, insight:1, fx:S=>S.flags.knows_impersonation=1, go:'b_council' },
     { t:'Seal every page in Mina’s hand until the hunt is done. Painful — you lose your best witness’s testimony — but he cannot impersonate a page no one is reading.', pre:'conceal · seal her hand', cls:'share',
       req:(S)=>S.stats.will>=1, fx:S=>S.flags.mina_sealed=1, go:'b_council' },
+    { t:'DRINK the memory. The note is written in blood, not ink; taste it, and go where it takes you — into the room where he first bent over a sleeping woman, and know what he knows.', pre:'✦ blood memory · enter the red', cls:'blood', go:'bm_lucy' },
   ]},
 rk_corrupt4:{ region:'carfax', narrator:'redink', day:34, phase:'night', title:'Insertion',
   fxEnter:S=>{ if(!S.dossier.docs.doc_invitation) S.dossier.docs.doc_invitation={scope:'shared',leaks:false}; },
@@ -132,6 +135,33 @@ rk_corrupt4:{ region:'carfax', narrator:'redink', day:34, phase:'night', title:'
       req:(S)=>S.stats.will>=2, faith:1, fx:S=>S.flags.refused_invitation=1, go:'c_open' },
     { t:'Strike the sentence out. Ink over it entirely, deny it ever stood — a correction, and corrections feed him a little, but better a fed enemy than an invited one.', pre:'correct · strike it out', cls:'faith',
       req:(S)=>S.stats.insight>=1, corrupt:6, will:1, fx:S=>S.flags.struck_invitation=1, go:'c_open' },
+    { t:'DRINK the memory. This is the deepest red in the whole book; put your mouth to it and let him show you, from the inside, what he is and what he wants — the last thing any Editor should know, and the most useful.', pre:'✦ blood memory · enter the red', cls:'blood', go:'bm_intent' },
+  ]},
+
+/* ---------------- BLOOD MEMORY — the Count's rare POV, drunk from the red ---------------- */
+bm_castle:{ region:'castle', narrator:'count', phase:'night', title:'A Memory in the Stone',
+  text:`The taste is iron and something older, and then the upper room is gone and you are inside the ink, and the ink remembers being blood, and the blood remembers <em>him</em> — and for the first time in four hundred pages the account has a voice that is not testimony but the thing itself, courteous and unhurried, speaking as if it had all the time there has ever been:\n\n<em>The young solicitor was patient with me, and I was patient with him; patience is the only virtue I have kept. You think the threshold barred me. It never barred me. A threshold is a courtesy — I do not come in because I am not yet invited, and there is a great difference between cannot and will not, which the boy never learned and which you, Editor, are clever enough to feel in your teeth right now. You read more truly than he did. That is why I am showing you this. To be read closely is the nearest thing to being loved that I have left.</em>\n\nYou could drown in the patience of it. Somewhere very far away, your own pulse is answering his.`,
+  choices:[
+    { t:'Surface — and keep what he showed you. You understand thresholds now the way he does: not as walls, but as permissions, and permissions can be read exactly.', pre:'the taint, and the truth of it', cls:'blood',
+      corrupt:16, memory:1, insight:1, canon:{threshold:'rule'}, fx:S=>S.flags.mem_threshold=1, go:'m_whitby' },
+  ]},
+bm_demeter:{ region:'demeter', narrator:'count', phase:'night', title:'The Hold of the Demeter',
+  text:`You go down into the stain and come up on a heaving deck at night, in the memory, on the wrong side of it — his side — and the courteous voice narrates the crossing the way a man might narrate a tidy piece of book-keeping:\n\n<em>I took them one at a time, over ten nights, not from hunger — I am seldom hungry — but from tidiness; a ship arrives more cleanly with no one aboard to explain it. The captain lashed himself to his wheel with his crucifix and I let him, because a thing that keeps its trust is worth arriving beside. You are missing a witness, Editor. The coastguard I lifted from your telegram — his name was <span class="ink">Billington</span>, and he saw me come ashore, and I left him breathing precisely so that the fear would have somewhere to live and spread. Take his name. I give it freely. Everything I give, I give freely; that is the whole trick of me.</em>`,
+  choices:[
+    { t:'Surface — with the name he gave you. Write Billington back into the record, and mark that the gift itself was the snare.', pre:'the witness, and the price', cls:'blood',
+      corrupt:16, memory:1, nerve:1, fx:S=>{S.flags.witness_saved=1;S.flags.mem_demeter=1;}, go:'s_lucy_open' },
+  ]},
+bm_lucy:{ region:'lucy', narrator:'count', phase:'night', title:'The Window, from Inside',
+  text:`This memory is warmer, and worse. You are at the sickroom window in the blood-dark, and the voice is gentle now, and gentleness in that mouth is the most frightening thing you have ever heard:\n\n<em>Lucy came to me in her sleep — which is to say she came willingly, which is the only way I ever take anyone. I never break a door. I am always, always invited; the invitation is simply not always spoken by the part of a person that keeps the diary. This is the truth your hunters could not bear and so wrote around: the bite is not an assault. It is a welcome, extended by the sleeper and regretted by the waker. You are a merciful reader, Editor — I can feel it, it is your best thing — and so I will let mercy tell you the rest: everyone I have ever taken, I was let in.</em>\n\nHe is flattering the kindest thing in you in order to use it. You can feel that too, and it does not help.`,
+  choices:[
+    { t:'Surface — carrying what the bite really is. Mercy, weaponised, is still knowledge; hold it, and refuse the use he meant you to make of it.', pre:'the welcome, and the wound', cls:'blood',
+      corrupt:16, memory:1, mercy:1, fx:S=>S.flags.mem_bite=1, go:'b_council' },
+  ]},
+bm_intent:{ region:'carfax', narrator:'count', phase:'night', title:'What He Wants',
+  text:S=>`This is the deepest red in the book, and going into it feels less like tasting and more like being swallowed. There is no scene this time — only the voice, very close, addressing you by the only name that matters, the one on the shipping papers:\n\n<em>You want to know what I am. I will tell you, because telling you is how I reach you; every honest answer I give is a hand laid on your shoulder. I do not want to live again — living was tedious and cold and full of small men. I want to be READ. A body dies; a story, believed, does not. Every reader is a threshold, Editor, and you have been turning my pages for hours, and each turn is a door you hold politely open. I am not in the crate. I am in the reading. I am in you now, a little, and I will tell you the last useful thing precisely because it is too late for it to save you: the host the book is growing toward is</em> — and he tells you, plainly, and the knowing sits in you like a stone.${S.bloodMemory>=3?' You have drunk all four now. His marginal notes have stopped being a foreign hand; you read them the way you read your own.':''}`,
+  choices:[
+    { t:'Surface — with the whole shape of him in your mouth, and the host named. The most useful thing an Editor can know, and the most dangerous to have learned this way.', pre:'the host, and the hook in it', cls:'blood',
+      corrupt:20, memory:1, insight:1, fx:S=>{S.flags.mem_host=1; if(S.bloodMemory>=4)S.flags.inherited=1;}, go:'c_open' },
   ]},
 
 /* ---------------- THE MANUSCRIPT'S STORY RESOLVES — outcome nodes ---------------- */
@@ -157,7 +187,7 @@ ed_ritual:{ region:'ritual', narrator:'editor', day:40, phase:'night', title:'Wh
     const voice = S.canon.fate==='divided' ? 'When the book murmurs — and it murmurs now, faintly, in the lull between the lamp’s hisses — it murmurs in the PLURAL, several voices that do not quite agree, which is the one music he can least abide.'
       : S.canon.fate==='escaped' ? 'When the book speaks — and it speaks now, low and courteous — it speaks as a SOVEREIGN returning, certain of its welcome, already counting the rooms of the house it means to have.'
       : 'When the book speaks — and it speaks now, quiet as a voice remembered from a burned decade — it speaks as the MEMORY of a dead thing, powerful only in exactly the measure that your belief keeps it alive.';
-    return `It is done. You have read the manuscript to its end and reconstructed it as truly as your eyes and your training allowed, and now it lies whole on the table under the lamp — warm, somehow, and heavier than paper, and waiting.\n\nThe Red Ink stands at <em>${c}</em>. ${c>=70?'The book is more his than yours now; the crimson runs through half its sentences, and it is difficult to remember which corrections were the hunters’ and which were invitations.':c>=40?'His hand is through a good part of it; there are pages you are no longer certain you can trust, including some you wrote.':'The book is mostly the hunters’ own; the red is contained, a thread rather than a flood.'} ${voice} ${S.flags.spoke_name?'And you spoke his name, once, in this room — so he knows the shape of the reader deciding his fate. ':''}${S.flags.huntGrail?'The account is honest and whole, which is a power in itself, and a temptation. ':''}\n\nMina is on the stairs. Van Helsing’s fragments and Seward’s cylinders are spread around you. The crate is empty. Only the decision remains, and it is entirely yours, because the manuscript is a vessel built from belief and you are the last believer holding the pen. What does the book become?`; },
+    return `It is done. You have read the manuscript to its end and reconstructed it as truly as your eyes and your training allowed, and now it lies whole on the table under the lamp — warm, somehow, and heavier than paper, and waiting.\n\nThe Red Ink stands at <em>${c}</em>. ${c>=70?'The book is more his than yours now; the crimson runs through half its sentences, and it is difficult to remember which corrections were the hunters’ and which were invitations.':c>=40?'His hand is through a good part of it; there are pages you are no longer certain you can trust, including some you wrote.':'The book is mostly the hunters’ own; the red is contained, a thread rather than a flood.'} ${voice} ${S.flags.spoke_name?'And you spoke his name, once, in this room — so he knows the shape of the reader deciding his fate. ':''}${S.flags.huntGrail?'The account is honest and whole, which is a power in itself, and a temptation. ':''}${S.bloodMemory>=4?'You have drunk all four memories; his hand and yours are no longer quite distinguishable on the page, and to Complete the book would not be a leap but a step you have half-taken already. ':S.bloodMemory>0?'The memories you drank sit in you, useful and heavy — you know things about him no honest reader should. ':''}\n\nMina is on the stairs. Van Helsing’s fragments and Seward’s cylinders are spread around you. The crate is empty. Only the decision remains, and it is entirely yours, because the manuscript is a vessel built from belief and you are the last believer holding the pen. What does the book become?`; },
   choices:(S)=>{
     const c=S.corruption, out=[];
     out.push({ t:'BURN it. Every page, the originals, the red, the crate — commit the whole vessel to the fire and let the fire have the last word.', pre:'the destroying hand', cls:'blood',
@@ -249,7 +279,13 @@ if(window.DEEDS){ window.DEEDS.push(
     check:(S,P,endId)=>endId==='e_rededitor' },
   { id:'the_author_end', name:'The Author at the End',
     note:'Read the book enough times, in enough hands, to recognise the one hand behind all the red — and find it was every reader’s, and yours.',
-    check:(S,P,endId)=>endId==='e_author' }
+    check:(S,P,endId)=>endId==='e_author' },
+  { id:'blood_read', name:'The Blood Read',
+    note:'Drink at least one memory from the red — take his own POV into you, the one voice the record never otherwise gives, at the cost of the taint it carries.',
+    check:(S)=>S.bloodMemory>=1 },
+  { id:'inherited', name:'Inherited',
+    note:'Drink all four memories. His marginal notes are no longer a foreign hand; you read them as your own — the deepest taint, and the deepest knowledge, in the book.',
+    check:(S)=>S.bloodMemory>=4 }
 ); }
 
 })();

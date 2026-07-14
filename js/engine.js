@@ -18,7 +18,8 @@ const NARR={ jonathan:'Jonathan Harker · journal', mina:'Mina Murray · journal
   vanhelsing:'Van Helsing · memorandum', band:'the band · assembled papers',
   log:'the Demeter · ship’s log', news:'the Dailygraph · column',
   telegram:'by telegram', arthur:'Arthur Holmwood', quincey:'Quincey Morris',
-  editor:'You · the Editor · Whitby, 1903', redink:'the Red Ink · a hand not living' };
+  editor:'You · the Editor · Whitby, 1903', redink:'the Red Ink · a hand not living',
+  count:'the Count · a memory in the blood' };
 
 /* ---------------- persistence ---------------- */
 function defP(){ return { runs:0, endings:{}, testaments:[], deeds:{}, docsSeen:{},
@@ -32,7 +33,7 @@ let P=loadP();
 
 function newRun(){ return { node:'ed_crate', day:1, phase:'day', narrator:'editor',
   editor:{origin:null}, stats:{insight:1,nerve:1,mercy:1,will:1},
-  corruption:0, fracture:0, canon:{},
+  corruption:0, fracture:0, canon:{}, bloodMemory:0,
   dossier:{docs:{}}, faith:1, infection:{who:null,level:0},
   link:{open:false, minaInCouncil:true}, boxes:{total:50, sterilized:0},
   lost:[], flags:{}, route:[] }; }
@@ -95,6 +96,7 @@ function migrate(s){ if(!s) return s;
   if(!s.stats) s.stats={insight:1,nerve:1,mercy:1,will:1};
   if(s.corruption===undefined) s.corruption=0;
   if(s.fracture===undefined) s.fracture=0;
+  if(s.bloodMemory===undefined) s.bloodMemory=0;
   if(!s.canon) s.canon={};
   return s; }
 $('btn-continue').onclick=()=>{ const r=loadRun(); if(!r) return titleScreen();
@@ -238,9 +240,10 @@ function hudRedInk(){
   const c=clamp(S.corruption,0,100), pct=Math.round(c);
   const lvl = c>=80?'high':c>=45?'mid':'';
   const fr = S.fracture>0?`<span class="frac" title="FRACTURE — incompatible truths held at once. High Fracture opens paradox routes but makes the finale unstable.">✕${S.fracture}</span>`:'';
-  return `<div class="redink-row ${lvl}" role="img" aria-label="The Red Ink corruption ${pct} of 100" title="THE RED INK — how much of the manuscript the Count has authored. Accepting his corrections, drinking blood memory, and speaking his invitations raise it. High Red Ink closes the clean endings and opens the predator's.">
+  const bm = S.bloodMemory>0?`<div class="bm-row${S.bloodMemory>=4?' full':''}" title="BLOOD MEMORY — how deep you have drunk of the red. Each memory is the Count's own POV — a true advantage and a deep taint. At the fourth you have Inherited, and read his marginal notes.">${'●'.repeat(S.bloodMemory)}${'○'.repeat(4-S.bloodMemory)}<span>blood memory</span></div>`:'';
+  return `<div class="redink-row ${lvl}" role="img" aria-label="The Red Ink corruption ${pct} of 100${S.bloodMemory?', blood memory '+S.bloodMemory+' of 4':''}" title="THE RED INK — how much of the manuscript the Count has authored. Accepting his corrections, drinking blood memory, and speaking his invitations raise it. High Red Ink closes the clean endings and opens the predator's.">
     <div class="ri-head"><span class="ri-lab">the red ink</span>${fr}</div>
-    <div class="ri-bar"><div class="ri-fill" style="width:${pct}%"></div></div></div>`;
+    <div class="ri-bar"><div class="ri-fill" style="width:${pct}%"></div></div>${bm}</div>`;
 }
 const ORIGIN_NAME={archivist:'The Archivist',physician:'The Physician',solicitor:'The Solicitor',occultist:'The Occultist'};
 function hudStats(){
@@ -276,7 +279,7 @@ function render(nodeId){
   if(!S.route) S.route=[];
   if(S.route[S.route.length-1]!==n.region) S.route.push(n.region);
   $('game-screen').classList.toggle('night', S.phase==='night');
-  $('game-screen').classList.toggle('inkbeat', n.narrator==='redink');
+  $('game-screen').classList.toggle('inkbeat', n.narrator==='redink'||n.narrator==='count');
   paintScene($('scene-art'), n.region, nodeId+P.runs);
   AUDIO.setScene(n.region, nearness(), S.phase);
   paintRail(); paintHUD();
@@ -301,6 +304,7 @@ function applyDeltas(c){
   if(c.faith!==undefined) S.faith=clamp(S.faith+c.faith,0,6);
   if(c.corrupt) S.corruption=clamp(S.corruption+c.corrupt,0,100);
   if(c.fracture) S.fracture=clamp(S.fracture+c.fracture,0,5);
+  if(c.memory) S.bloodMemory=clamp(S.bloodMemory+c.memory,0,4);
   ['insight','nerve','mercy','will'].forEach(k=>{ if(c[k]!==undefined) S.stats[k]=clamp(S.stats[k]+c[k],0,7); });
   if(c.canon) Object.keys(c.canon).forEach(g=>{ S.canon[g]=c.canon[g]; });
   if(c.origin) S.editor.origin=c.origin;
