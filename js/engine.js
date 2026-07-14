@@ -33,7 +33,7 @@ let P=loadP();
 
 function newRun(){ return { node:'ed_crate', day:1, phase:'day', narrator:'editor',
   editor:{origin:null}, stats:{insight:1,nerve:1,mercy:1,will:1},
-  corruption:0, fracture:0, canon:{}, bloodMemory:0,
+  corruption:0, fracture:0, canon:{}, bloodMemory:0, minaTrust:3,
   dossier:{docs:{}}, faith:1, infection:{who:null,level:0},
   link:{open:false, minaInCouncil:true}, boxes:{total:50, sterilized:0},
   lost:[], flags:{}, route:[] }; }
@@ -97,6 +97,7 @@ function migrate(s){ if(!s) return s;
   if(s.corruption===undefined) s.corruption=0;
   if(s.fracture===undefined) s.fracture=0;
   if(s.bloodMemory===undefined) s.bloodMemory=0;
+  if(s.minaTrust===undefined) s.minaTrust=3;
   if(!s.canon) s.canon={};
   return s; }
 $('btn-continue').onclick=()=>{ const r=loadRun(); if(!r) return titleScreen();
@@ -305,6 +306,7 @@ function applyDeltas(c){
   if(c.corrupt) S.corruption=clamp(S.corruption+c.corrupt,0,100);
   if(c.fracture) S.fracture=clamp(S.fracture+c.fracture,0,5);
   if(c.memory) S.bloodMemory=clamp(S.bloodMemory+c.memory,0,4);
+  if(c.mina) S.minaTrust=clamp(S.minaTrust+c.mina,0,6);
   ['insight','nerve','mercy','will'].forEach(k=>{ if(c[k]!==undefined) S.stats[k]=clamp(S.stats[k]+c[k],0,7); });
   if(c.canon) Object.keys(c.canon).forEach(g=>{ S.canon[g]=c.canon[g]; });
   if(c.origin) S.editor.origin=c.origin;
