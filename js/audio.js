@@ -33,6 +33,7 @@ const CFG = {
   end_bookopen:{ noise:'none', nf:['lowpass',220,.9], root:29, drone:[0,1,6], deep:1 },
   end_author:  { noise:'none', nf:['lowpass',540,.6], root:43, drone:[0,7,12], warm:1, resolve:1 },
   end_circle:  { noise:'wind', nf:['lowpass',260,.8], root:34, drone:[0,1,7], deep:1, hollow:1 },
+  end_pale:    { noise:'none', nf:['lowpass',560,.6], root:47, drone:[0,4,7], warm:1, resolve:1, bright:1 },
 };
 const midiHz=m=>440*Math.pow(2,(m-69)/12);
 
