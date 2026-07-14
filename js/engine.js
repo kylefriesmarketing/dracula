@@ -36,7 +36,7 @@ function newRun(){ return { node:'ed_crate', day:1, phase:'day', narrator:'edito
   dossier:{docs:{}}, faith:1, infection:{who:null,level:0},
   link:{open:false, minaInCouncil:true}, boxes:{total:50, sterilized:0},
   lost:[], flags:{}, route:[] }; }
-let S=null;
+let S=null, lastCorr=0;
 function saveRun(){ if(S) localStorage.setItem(K_R, JSON.stringify(S)); }
 function clearRun(){ localStorage.removeItem(K_R); }
 function loadRun(){ try{ return JSON.parse(localStorage.getItem(K_R)); }catch(e){ return null; } }
@@ -242,10 +242,12 @@ function hudRedInk(){
     <div class="ri-head"><span class="ri-lab">the red ink</span>${fr}</div>
     <div class="ri-bar"><div class="ri-fill" style="width:${pct}%"></div></div></div>`;
 }
+const ORIGIN_NAME={archivist:'The Archivist',physician:'The Physician',solicitor:'The Solicitor',occultist:'The Occultist'};
 function hudStats(){
   const s2=S.stats, cell=(k,g,t)=>`<span class="stat" title="${t}"><b>${g}</b>${s2[k]}</span>`;
-  return `<div class="stats-row" role="img" aria-label="Insight ${s2.insight}, Nerve ${s2.nerve}, Mercy ${s2.mercy}, Will ${s2.will} of 7">
-    ${cell('insight','I','INSIGHT — expose corruptions, read testimony, construct deductions.')}${cell('nerve','N','NERVE — enter dangerous memories, withstand the dark.')}${cell('mercy','M','MERCY — preserve humanity, cure, spare, gain trust.')}${cell('will','W','WILL — reject compulsion, revoke invitations, perform seals.')}</div>`;
+  const org=ORIGIN_NAME[S.editor.origin]?`<span class="origin-tag" title="Your Editor's training — it changes what you notice, what tempts you, and which corrections your hand can make.">${ORIGIN_NAME[S.editor.origin]}</span>`:'';
+  return `<div class="stats-wrap">${org}<div class="stats-row" role="img" aria-label="Insight ${s2.insight}, Nerve ${s2.nerve}, Mercy ${s2.mercy}, Will ${s2.will} of 7">
+    ${cell('insight','I','INSIGHT — expose corruptions, read testimony, construct deductions.')}${cell('nerve','N','NERVE — enter dangerous memories, withstand the dark.')}${cell('mercy','M','MERCY — preserve humanity, cure, spare, gain trust.')}${cell('will','W','WILL — reject compulsion, revoke invitations, perform seals.')}</div></div>`;
 }
 function paintHUD(){
   let h=`<div class="hud-panel">${hudDossier()}<div class="hud-sep"></div>${hudCalendar()}<div class="hud-sep"></div>${hudRedInk()}<div class="hud-sep"></div>${hudFaith()}`;
@@ -253,6 +255,9 @@ function paintHUD(){
   if(S.editor&&S.editor.origin) h+=`<div class="hud-sep"></div>${hudStats()}`;
   h+=`</div>`;
   $('hud').innerHTML=h;
+  const ri=$('hud').querySelector('.redink-row');
+  if(ri && S.corruption>lastCorr) ri.classList.add('rose');
+  lastCorr=S.corruption;
   const dr=$('hud').querySelector('.doss-row');
   if(dr){ dr.onclick=()=>openDossier(true);
     dr.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();openDossier(true);} }; }
@@ -346,6 +351,24 @@ function ending(id){
   P.lastDossier=Object.keys(S.dossier.docs).slice(0,40);
   if(e.verse && P.testaments[P.testaments.length-1]!==e.verse) P.testaments.push(e.verse);
   if(P.testaments.length>12) P.testaments=P.testaments.slice(-12);
+  /* persistent margins: the manuscript remembers what prior Editors chose */
+  const MARGIN={
+    e_stake:'The last reader BURNED it, and named the host true. The ash was clean.',
+    e_empty:'The last reader burned it blind — and something walked away from the fire.',
+    e_sunlit:'The last reader PUBLISHED it honest, and he dissolved into argument.',
+    e_publishedlie:'The last reader published him whole. Do not trust the printed edition.',
+    e_newcount:'The last reader COMPLETED it. The last reader is why you are here.',
+    e_rededitor:'The last reader took the pen — and turned it against him.',
+    e_mercy:'The last reader CURED her. She remembers now, and is free.',
+    e_borrowed:'The last reader cured what they could. The dawn was borrowed.',
+    e_circle:'The last reader BOUND him in contradiction. Do not simplify this book.',
+    e_uninvited:'The last reader REFUSED every word. The mystery is sealed, unsolved.',
+    e_bookclosed:'The last reader CLOSED it and kept the key. It is watched.',
+    e_bookopen:'The last reader turned the final page. The last reader is still turning it.',
+    e_author:'The last reader knew the hand at last — it was every reader’s, and theirs.'};
+  if(!P.margins) P.margins=[];
+  if(MARGIN[id]){ const hand = (S.corruption>=60||e.kind==='death')?'a fine dark-red hand':'a previous Editor';
+    P.margins.push({t:MARGIN[id], hand}); if(P.margins.length>8) P.margins=P.margins.slice(-8); }
   /* grail flags (flag-based now the endings are the Editor's rituals) */
   if(S.flags.lucyLived) P.luciaSaved=true;
   if(S.flags.quinceyGuarded && !S.lost.includes('quincey')) P.quinceyLived=true;

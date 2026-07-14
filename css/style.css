@@ -199,9 +199,13 @@ kbd{font-family:var(--sans);font-size:.85em;background:#1c1013;border:1px solid 
 @keyframes inkPulse{50%{opacity:.55}}
 
 /* the Editor's four stats, compact */
+.stats-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.origin-tag{font-family:var(--serif);font-style:italic;font-size:10.5px;color:var(--faith);letter-spacing:.02em}
 .stats-row{display:flex;gap:8px;align-items:center}
 .stat{font-family:var(--sans);font-size:10px;color:var(--bone-dim);display:inline-flex;align-items:baseline;gap:1px}
 .stat b{font-size:8px;letter-spacing:.06em;color:var(--faith);font-weight:700}
+.redink-row.rose .ri-fill{animation:riRose 1s ease}
+@keyframes riRose{0%{filter:brightness(2.6) saturate(1.4)}100%{filter:none}}
 
 /* red-ink corruption inside a document — the altered text */
 #node-text .ink{color:var(--blood-lt);font-style:italic;text-shadow:0 0 7px rgba(179,31,43,.45)}
