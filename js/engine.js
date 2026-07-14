@@ -17,7 +17,8 @@ const NARR={ jonathan:'Jonathan Harker · journal', mina:'Mina Murray · journal
   lucy:'Lucy Westenra · diary', seward:'Dr. Seward · phonograph diary',
   vanhelsing:'Van Helsing · memorandum', band:'the band · assembled papers',
   log:'the Demeter · ship’s log', news:'the Dailygraph · column',
-  telegram:'by telegram', arthur:'Arthur Holmwood', quincey:'Quincey Morris' };
+  telegram:'by telegram', arthur:'Arthur Holmwood', quincey:'Quincey Morris',
+  editor:'You · the Editor · Whitby, 1903', redink:'the Red Ink · a hand not living' };
 
 /* ---------------- persistence ---------------- */
 function defP(){ return { runs:0, endings:{}, testaments:[], deeds:{}, docsSeen:{},
@@ -29,7 +30,9 @@ function loadP(){ try{ const p=JSON.parse(localStorage.getItem(K_P));
 function saveP(){ localStorage.setItem(K_P, JSON.stringify(P)); }
 let P=loadP();
 
-function newRun(){ return { node:'j_arrive', day:1, phase:'day', narrator:'jonathan',
+function newRun(){ return { node:'ed_crate', day:1, phase:'day', narrator:'editor',
+  editor:{origin:null}, stats:{insight:1,nerve:1,mercy:1,will:1},
+  corruption:0, fracture:0, canon:{},
   dossier:{docs:{}}, faith:1, infection:{who:null,level:0},
   link:{open:false, minaInCouncil:true}, boxes:{total:50, sterilized:0},
   lost:[], flags:{}, route:[] }; }
@@ -79,15 +82,23 @@ function titleScreen(){
   $('btn-continue').classList.toggle('hidden', !loadRun());
   const el=$('title-song');
   if(!P.runs){
-    el.innerHTML='<span class="muse">How these papers have been placed in sequence will be made manifest in the reading. There is throughout no statement of past things wherein memory may err, for all the records chosen are exactly contemporary — set down from the standpoints and within the range of knowledge of those who made them. And one of them, at the last, reads over your shoulder.</span>';
+    el.innerHTML='<span class="muse">A crate has come to Whitby under a dead man’s signature — the hunters’ own journals, letters, telegrams, and a final set of pages no one remembers writing. The pages are changing. Names disappear. Red sentences surface overnight in a hand that belongs to no living person. Mina Harker has summoned you to reconstruct what truly happened, and to decide what the book should become — before it finishes becoming <em>him</em>. Every page is evidence. Every correction feeds him.</span>';
   } else {
     const vv=P.testaments.slice(-4).map(v=>`<span class="verse">${v}</span>`).join('');
-    el.innerHTML='<span class="muse">The record so far —</span>'+vv;
+    el.innerHTML='<span class="muse">The manuscript remembers —</span>'+vv;
   }
 }
 $('btn-begin').onclick=()=>{ S=newRun(); show('game-screen'); render(S.node); };
+function migrate(s){ if(!s) return s;
+  if(!s.dossier) s.dossier={docs:{}};
+  if(!s.editor) s.editor={origin:null};
+  if(!s.stats) s.stats={insight:1,nerve:1,mercy:1,will:1};
+  if(s.corruption===undefined) s.corruption=0;
+  if(s.fracture===undefined) s.fracture=0;
+  if(!s.canon) s.canon={};
+  return s; }
 $('btn-continue').onclick=()=>{ const r=loadRun(); if(!r) return titleScreen();
-  S=r; if(!S.dossier)S.dossier={docs:{}}; show('game-screen'); render(S.node); };
+  S=migrate(r); show('game-screen'); render(S.node); };
 
 /* ---------------- galleries ---------------- */
 let galleryReturn='title';
@@ -138,12 +149,12 @@ $('btn-outcomes').onclick=()=>{
   const ids=Object.keys(ENDINGS);
   const got=ids.filter(i=>P.endings[i]).length;
   let h='';
-  h+=`<div class="gallery-sub">${got} of ${ids.length} ways the record can close. The book loses Lucy, and Quincey, and marks Mina. The grail is <b>losing no one</b> — and it opens the deepest note, <b>The Record Kept</b>.</div>`;
-  const grail=[['luciaSaved','Lucy saved from the tomb'],['quinceyLived','Quincey through the last charge alive'],['minaCleansed','Mina cleansed before the turning'],['recordKept','the Record kept — the secret ending']];
+  h+=`<div class="gallery-sub">${got} of ${ids.length} fates the Editor can choose for the manuscript. The book loses Lucy, and Quincey, and marks Mina — reconstruct it whole and you open the deepest note, <b>The Author at the End</b>.</div>`;
+  const grail=[['luciaSaved','Lucy saved from the tomb'],['quinceyLived','Quincey through the last charge alive'],['minaCleansed','Mina cleansed before the turning'],['recordKept','The Author at the End — the true secret']];
   h+=`<div class="grid-cells" style="margin-bottom:1.4em">`+grail.map(([f,t])=>
     `<div class="cell ${P[f]?'k-secret':'locked'}"><span class="ek">${P[f]?'achieved':'unearned'}</span>${t}</div>`).join('')+`</div>`;
   h+=`<div class="grid-cells">`+ids.map(i=>{ const e=ENDINGS[i];
-    const K={death:'the record ends here',lost:'a life, mislaid',survive:'a costly victory',true:'no one lost',secret:'past the last page'}[e.kind]||e.kind;
+    const K={death:'a body taken',lost:'an unquiet close',survive:'a fate, at a price',true:'the honest book',secret:'past the last page'}[e.kind]||e.kind;
     return P.endings[i]
       ? `<div class="cell k-${e.kind}"><span class="ek">${K}</span>${e.title}</div>`
       : `<div class="cell locked">— unread —</div>`; }).join('')+`</div>`;
@@ -176,10 +187,12 @@ function paintScene(el, key, seed){
 /* ---------------- rail: five acts ---------------- */
 function paintRail(){
   const reg=REGIONS[NODES[S.node].region]||{act:1};
-  const act=reg.act||1; S.lastAct=act;
+  const act=reg.act===undefined?1:reg.act; S.lastAct=act;
+  const numeral=['❦','I','II','III','IV','V','❦'][act]||'·';
+  const toplab=act===0?'OPEN':act===6?'CLOSE':'ACT';
   let s=`<svg viewBox="0 0 44 520" preserveAspectRatio="xMidYMin meet">`;
-  s+=`<text x="22" y="26" text-anchor="middle" font-size="8" fill="#6f5f58" font-family="sans-serif" letter-spacing="2">ACT</text>`;
-  s+=`<text x="22" y="47" text-anchor="middle" font-size="18" fill="#b31f2b" font-family="sans-serif" font-weight="800">${['I','II','III','IV','V'][act-1]}</text>`;
+  s+=`<text x="22" y="26" text-anchor="middle" font-size="7.5" fill="#6f5f58" font-family="sans-serif" letter-spacing="1.5">${toplab}</text>`;
+  s+=`<text x="22" y="47" text-anchor="middle" font-size="18" fill="#b31f2b" font-family="sans-serif" font-weight="800">${numeral}</text>`;
   STORY.ACTS.forEach((c,i)=>{
     const y=86+i*76, on=i+1===act, done=i+1<act;
     s+=`<circle cx="22" cy="${y}" r="${on?6:4}" fill="${on?'#b31f2b':done?'#5c2028':'none'}" stroke="${on?'#b31f2b':'#3a1c22'}" stroke-width="1.5"/>`;
@@ -221,9 +234,23 @@ function hudInfection(){
   return `<div class="gauge-row infect-row${lvl>=4?' high':''}" role="img" aria-label="${who}'s turning ${lvl} of 6" title="INFECTION — the turning meter for the bitten. As it rises comes the two-way telepathic link to the Count — a way to hunt him, and to be hunted. Reach him before it completes.">
     <span class="gico">🩸</span><span class="glab">turning · <b>${who}</b></span><div class="pips">${pips(lvl)}</div></div>${tag}`;
 }
+function hudRedInk(){
+  const c=clamp(S.corruption,0,100), pct=Math.round(c);
+  const lvl = c>=80?'high':c>=45?'mid':'';
+  const fr = S.fracture>0?`<span class="frac" title="FRACTURE — incompatible truths held at once. High Fracture opens paradox routes but makes the finale unstable.">✕${S.fracture}</span>`:'';
+  return `<div class="redink-row ${lvl}" role="img" aria-label="The Red Ink corruption ${pct} of 100" title="THE RED INK — how much of the manuscript the Count has authored. Accepting his corrections, drinking blood memory, and speaking his invitations raise it. High Red Ink closes the clean endings and opens the predator's.">
+    <div class="ri-head"><span class="ri-lab">the red ink</span>${fr}</div>
+    <div class="ri-bar"><div class="ri-fill" style="width:${pct}%"></div></div></div>`;
+}
+function hudStats(){
+  const s2=S.stats, cell=(k,g,t)=>`<span class="stat" title="${t}"><b>${g}</b>${s2[k]}</span>`;
+  return `<div class="stats-row" role="img" aria-label="Insight ${s2.insight}, Nerve ${s2.nerve}, Mercy ${s2.mercy}, Will ${s2.will} of 7">
+    ${cell('insight','I','INSIGHT — expose corruptions, read testimony, construct deductions.')}${cell('nerve','N','NERVE — enter dangerous memories, withstand the dark.')}${cell('mercy','M','MERCY — preserve humanity, cure, spare, gain trust.')}${cell('will','W','WILL — reject compulsion, revoke invitations, perform seals.')}</div>`;
+}
 function paintHUD(){
-  let h=`<div class="hud-panel">${hudDossier()}<div class="hud-sep"></div>${hudCalendar()}<div class="hud-sep"></div>${hudFaith()}`;
+  let h=`<div class="hud-panel">${hudDossier()}<div class="hud-sep"></div>${hudCalendar()}<div class="hud-sep"></div>${hudRedInk()}<div class="hud-sep"></div>${hudFaith()}`;
   if(S.infection.who) h+=`<div class="hud-sep"></div>${hudInfection()}`;
+  if(S.editor&&S.editor.origin) h+=`<div class="hud-sep"></div>${hudStats()}`;
   h+=`</div>`;
   $('hud').innerHTML=h;
   const dr=$('hud').querySelector('.doss-row');
@@ -244,6 +271,7 @@ function render(nodeId){
   if(!S.route) S.route=[];
   if(S.route[S.route.length-1]!==n.region) S.route.push(n.region);
   $('game-screen').classList.toggle('night', S.phase==='night');
+  $('game-screen').classList.toggle('inkbeat', n.narrator==='redink');
   paintScene($('scene-art'), n.region, nodeId+P.runs);
   AUDIO.setScene(n.region, nearness(), S.phase);
   paintRail(); paintHUD();
@@ -266,6 +294,11 @@ function render(nodeId){
 
 function applyDeltas(c){
   if(c.faith!==undefined) S.faith=clamp(S.faith+c.faith,0,6);
+  if(c.corrupt) S.corruption=clamp(S.corruption+c.corrupt,0,100);
+  if(c.fracture) S.fracture=clamp(S.fracture+c.fracture,0,5);
+  ['insight','nerve','mercy','will'].forEach(k=>{ if(c[k]!==undefined) S.stats[k]=clamp(S.stats[k]+c[k],0,7); });
+  if(c.canon) Object.keys(c.canon).forEach(g=>{ S.canon[g]=c.canon[g]; });
+  if(c.origin) S.editor.origin=c.origin;
   if(c.infect!==undefined){ if(c.infectWho) S.infection.who=c.infectWho;
     S.infection.level=clamp(S.infection.level+c.infect,0,6); }
   if(c.boxes) S.boxes.sterilized=clamp(S.boxes.sterilized+c.boxes,0,S.boxes.total);
@@ -294,7 +327,7 @@ function tally(e){
   const lost=S.lost.length;
   let t=`day ${S.day} · `;
   if(lost===0) t+='no one lost'; else t+=`${lost} lost: ${S.lost.map(k=>STORY.cast[k]?STORY.cast[k].name.split(' ')[0]:k).join(', ')}`;
-  t+=` · ${Object.keys(S.dossier.docs).length} documents in the record`;
+  t+=` · ${Object.keys(S.dossier.docs).length} documents · the Red Ink at ${Math.round(S.corruption)}`;
   if(S.boxes.sterilized>0) t+=` · ${S.boxes.sterilized}/50 boxes sterilised`;
   let gold='';
   if(e.kind==='true'||e.kind==='secret'){
@@ -313,10 +346,12 @@ function ending(id){
   P.lastDossier=Object.keys(S.dossier.docs).slice(0,40);
   if(e.verse && P.testaments[P.testaments.length-1]!==e.verse) P.testaments.push(e.verse);
   if(P.testaments.length>12) P.testaments=P.testaments.slice(-12);
-  /* grail flags */
-  if(!S.lost.includes('lucy') && S.flags.lucyResolved) P.luciaSaved=true;
-  if(!S.lost.includes('quincey') && (e.kind==='true'||e.kind==='survive')) P.quinceyLived=true;
+  /* grail flags (flag-based now the endings are the Editor's rituals) */
+  if(S.flags.lucyLived) P.luciaSaved=true;
+  if(S.flags.quinceyGuarded && !S.lost.includes('quincey')) P.quinceyLived=true;
   if(S.flags.minaClean) P.minaCleansed=true;
+  if(!P.editorsPast) P.editorsPast=[];
+  if(S.editor && S.editor.origin && P.editorsPast.indexOf(S.editor.origin)<0) P.editorsPast.push(S.editor.origin);
   const kept=Object.keys(S.dossier.docs).length;
   P.bestKept=Math.max(P.bestKept||0, kept);
   /* the testaments / deeds */
@@ -324,14 +359,14 @@ function ending(id){
   (window.DEEDS||[]).forEach(d=>{ if(!P.deeds[d.id]){ let ok=false;
     try{ ok=d.check(S,P,id); }catch(err){}
     if(ok){ P.deeds[d.id]=1; newDeeds.push(d); } } });
-  /* the secret unlock: grail achieved + a full record across runs */
-  if(id==='e_record') P.recordKept=true;
+  /* the secret unlock: The Author at the End */
+  if(id==='e_author') P.recordKept=true;
   saveP(); clearRun();
   AUDIO.sting(e.kind);
   paintScene($('ending-art'), e.art, id+P.runs);
   AUDIO.setScene(e.art, e.kind==='death'?5:1, e.kind==='true'||e.kind==='secret'?'day':'night');
-  $('ending-kind').textContent={death:'the record ends here',lost:'a life, mislaid',
-    survive:'a victory, at a price',true:'no one lost',secret:'past the last page'}[e.kind];
+  $('ending-kind').textContent={death:'the manuscript takes a body',lost:'an unquiet closing',
+    survive:'a fate chosen, at a price',true:'the honest book',secret:'past the last page'}[e.kind]||e.kind;
   $('ending-kind').className='k-'+e.kind;
   $('ending-title').textContent=e.title;
   $('ending-text').innerHTML=fmt(e.text);
@@ -340,15 +375,15 @@ function ending(id){
   const dd=$('ending-deeds');
   if(dd) dd.innerHTML=newDeeds.map(d=>`<span class="deed-chip" title="${d.note.replace(/"/g,'&quot;')}">✦ ${d.name}</span>`).join('');
   if(newDeeds.length) setTimeout(()=>AUDIO.sting('deed'), 900);
-  /* the door to the secret ending: the grail, plus the whole record known */
-  const recordReady=(id==='e_none'||id==='e_pass') && P.luciaSaved && P.minaCleansed && P.quinceyLived
-    && Object.keys(P.docsSeen).length>=Object.keys(DOCS).length && !P.recordKept;
+  /* the door to the true secret ending: many rituals witnessed + the grail known */
+  const recordReady=(e.kind==='true'||e.kind==='survive') && P.luciaSaved && P.minaCleansed && P.quinceyLived
+    && Object.keys(P.endings).length>=6 && !P.recordKept && id!=='e_author';
   let rb=$('btn-record'); if(rb) rb.remove();
   if(recordReady){
     rb=document.createElement('button'); rb.id='btn-record'; rb.className='menu-btn blood';
     rb.style.marginBottom='10px';
-    rb.textContent='Keep the Record — seven years on, one page remains';
-    rb.onclick=()=>{ if(!S) S=newRun(); ending('e_record'); };
+    rb.textContent='Enter the Red Reading Room — the future-dated page is still unread';
+    rb.onclick=()=>{ if(!S) S=newRun(); ending('e_author'); };
     $('btn-again').parentNode.insertBefore(rb,$('btn-again'));
   }
   const sh=$('btn-share');

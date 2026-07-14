@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DRACULA — The Un-Dead</title>
-<meta name="description" content="Bram Stoker's Dracula, playable. You are not one hero but a band, each keeping a diary. Pool your scattered papers into one Dossier until the pattern shows — and the enemy is reading over your shoulder. The book loses Lucy and Quincey. Argue with the book.">
+<title>DRACULA — The Red Ink</title>
+<meta name="description" content="A gothic detective novel where the book itself is Dracula's final body. You are the Editor: a sealed crate of the hunters' journals returns to Whitby, the pages rewrite themselves in red, and every correction feeds him. Reconstruct the manuscript, resist the Red Ink, and choose what the book becomes.">
 <meta name="theme-color" content="#0a0507">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="THE SHELF">
-<meta property="og:title" content="DRACULA — The Un-Dead">
-<meta property="og:description" content="An ensemble gothic hunt assembled from documents. Six narrators, one Dossier, one clock, and a Count who leaves no record. Save Lucy. Cleanse Mina. Take the Pass at sunset. The book couldn't. You might.">
+<meta property="og:title" content="DRACULA — The Red Ink">
+<meta property="og:description" content="Every page is evidence. Every correction feeds him. You are the Editor of a manuscript that is Dracula's incomplete body — reconstruct the 1897 hunt, resist the Red Ink corrupting the pages, and decide the book's fate: burn, bind, publish, cure, or complete it.">
 <meta property="og:url" content="https://kylefriesmarketing.github.io/dracula/">
 <meta property="og:image" content="https://kylefriesmarketing.github.io/dracula/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DRACULA — The Un-Dead">
-<meta name="twitter:description" content="The collective hunt, playable. Assemble the Dossier. The collaboration that saves you is the channel that betrays you. Argue with the book.">
+<meta name="twitter:title" content="DRACULA — The Red Ink">
+<meta name="twitter:description" content="The book itself is Dracula's final body. You are the Editor. Every correction feeds him. Reconstruct the manuscript; choose its fate.">
 <meta name="twitter:image" content="https://kylefriesmarketing.github.io/dracula/assets/og.jpg">
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0507'/%3E%3Ccircle cx='16' cy='14' r='9' fill='none' stroke='%23b31f2b' stroke-width='2'/%3E%3Cpath d='M11 12 q2 3 5 0 M16 12 q2 3 5 0' stroke='%23e8dccb' stroke-width='1.4' fill='none'/%3E%3Cpath d='M13 24 l3 4 3 -4' fill='%23b31f2b'/%3E%3C/svg%3E">
@@ -27,16 +27,17 @@
   <div id="title-screen" class="screen">
     <div id="title-art"></div>
     <div class="title-inner">
-      <div class="title-eyebrow">Transylvania &middot; Whitby &middot; London &middot; the Borgo Pass</div>
+      <div class="title-eyebrow">Whitby &middot; 1903 &middot; a crate under a dead man&rsquo;s signature</div>
       <h1 class="game-title">DRACULA</h1>
-      <div class="title-sub">The Un-Dead</div>
+      <div class="title-sub">The Red Ink</div>
+      <div class="title-tagline">Every page is evidence. Every correction feeds him.</div>
       <div id="title-song" class="title-song"></div>
       <div class="title-menu">
-        <button id="btn-begin" class="menu-btn">Open the Record</button>
-        <button id="btn-continue" class="menu-btn hidden">Resume the Hunt</button>
-        <button id="btn-dossier" class="menu-btn small">The Dossier</button>
-        <button id="btn-band" class="menu-btn small">The Band &amp; the Lost</button>
-        <button id="btn-outcomes" class="menu-btn small">How the Record Closes</button>
+        <button id="btn-begin" class="menu-btn">Open the Crate</button>
+        <button id="btn-continue" class="menu-btn hidden">Resume the Reading</button>
+        <button id="btn-dossier" class="menu-btn small">The Manuscript</button>
+        <button id="btn-band" class="menu-btn small">The Hands &amp; the Lost</button>
+        <button id="btn-outcomes" class="menu-btn small">Fates of the Book</button>
       </div>
       <div class="shelf-line">part of <a class="shelf-link" href="https://kylefriesmarketing.github.io/games/" target="_blank" rel="noopener">THE SHELF</a></div>
       <div class="title-foot">after the novel of Bram Stoker &middot; press <kbd>~</kbd> for the reading-lamp &middot; <kbd>m</kbd> mutes</div>
@@ -87,6 +88,7 @@
 <script src="js/data.js"></script>
 <script src="js/data2.js"></script>
 <script src="js/data3.js"></script>
+<script src="js/data4.js"></script>
 <script src="js/images.js"></script>
 <script src="js/art.js"></script>
 <script src="js/audio.js"></script>

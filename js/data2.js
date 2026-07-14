@@ -116,7 +116,7 @@ l_crisis:{ region:'lucy', narrator:'seward', day:22, phase:'day', title:'The Ver
   choices:(S)=>{ const saveOK=S.faith>=4 && S.flags.foreseen && (S.flags.guards||0)>=2;
     if(saveOK) return [
       { t:'Take the saved girl, and the bonded band, and the rich record, forward into the war for everyone else. Lucy lives; make it mean something.', pre:'the grail path runs through here', cls:'faith',
-        share:['doc_transfusions','doc_garlic'], fx:S=>{S.flags.lucyLived=1;S.flags.lucyResolved=1;S.flags.act4=1;}, go:'b_council' },
+        share:['doc_transfusions','doc_garlic'], fx:S=>{S.flags.lucyLived=1;S.flags.lucyResolved=1;S.flags.act4=1;}, go:'rk_corrupt3' },
     ];
     return [
       { t:'Accept it, and prepare the band for the tomb. What Lucy has become must be released, and the knowledge of what you face begins here, in the worst possible classroom.', pre:'the tutorial in blood',
@@ -133,7 +133,7 @@ l_staking:{ region:'tomb', narrator:'arthur', day:26, phase:'night', title:'The 
   text:`It has to be Arthur. Van Helsing is clear and merciless about this: the hand that was to have wed her must be the hand that frees her, or the mercy is not complete. The thing wearing Lucy’s beauty is sealed back in its coffin by the sacred wafer at the door, and by day, when it must lie still, the men come with the stake and the mallet and the prayer-book.\n\nWhat the record will not let you look away from is that this is not a battle. She does not fight. She lies there lovely and false, and Arthur sets the point over the still heart, and lifts the mallet, and — with the Professor reading the service loud and steady over the top of it so that the awful sounds have somewhere to go — brings it down, and holds, and does not stop though the thing screams and writhes, until it is over, and the writhing settles, and the face on the pillow is Lucy’s again, truly Lucy’s, at peace, as it has not been for weeks.\n\nAfterward no one can speak. But they are, all of them, changed: they have seen the enemy die, and they know now that it CAN, and grief has been forged into something that will not break easily. The band that walks out of that tomb is the band that will go after the Count himself.`,
   choices:[
     { t:'Hold firm; give her back to herself; take the terrible knowledge — it CAN be killed — into the war. It must be Arthur, and Arthur does not falter.', pre:'the hardest kindness in the record', cls:'faith',
-      req:(S)=>S.faith>=3, faith:1, fx:S=>{S.flags.lucyResolved=1;S.flags.strongBand=1;}, go:'b_council' },
+      req:(S)=>S.faith>=3, faith:1, fx:S=>{S.flags.lucyResolved=1;S.flags.strongBand=1;}, go:'rk_corrupt3' },
     { t:'You cannot. When it comes to it, none of you can raise the mallet against her face — and the mercy goes undone tonight.', pre:'the flesh fails the faith', cls:'reason',
       go:'l_fumble' },
   ]},
@@ -141,7 +141,7 @@ l_fumble:{ region:'tomb', narrator:'seward', day:28, phase:'night', title:'The U
   text:`It goes undone, and undone things do not wait quietly.\n\nThe stake stays in the bag. Arthur breaks down; Seward’s nerve fails with him; even Van Helsing, who is never wrong about what must be done, is for once too late to force it, and they leave the tomb sealed as best they can and go back to argue, and grieve, and blame — and while they argue, the bloofer lady walks two more nights, and two more children come home marked, and the guilt of that settles into the band like water into a hull.\n\nWhen at last, days later, they steel themselves and finish it, the mercy is joyless and the fellowship is cracked. They cross into the war against the Count himself divided, exhausted, and low — believing, now, but believing the way beaten men believe, which is not the same as the way the strong ones do. The record notes the date, and the cost, and moves on, because the thing itself is already loose in London and will not wait for them to heal.`,
   choices:[
     { t:'Finish it, late, and carry the cracked and lowered band into the war — worse off than you needed to be, and going on anyway.', pre:'the darker footing', cls:'reason',
-      faith:-2, fx:S=>{S.flags.fumbled=1; S.flags.lucyResolved=1; if(!S.lost.includes('lucy'))S.lost.push('lucy');}, go:'b_council' },
+      faith:-2, fx:S=>{S.flags.fumbled=1; S.flags.lucyResolved=1; if(!S.lost.includes('lucy'))S.lost.push('lucy');}, go:'rk_corrupt3' },
   ]},
 
 /* ---------------- ACT IV: THE BAND, THE DOSSIER, THE BITE ---------------- */
@@ -184,10 +184,10 @@ b_hypno:{ region:'dossier', narrator:'vanhelsing', day:33, phase:'day', title:'T
   choices:[
     { t:'Do the unbearable, and let Mina insist on it herself: keep her OUT of the war-councils from now on — so that what you plan cannot leak to him through her, even as you use the link to track him.', pre:'wound her to protect the plans — she demands it', cls:'faith',
       council:false, faith:1, learn:['doc_hypnosis','doc_flight'], share:'doc_hypnosis',
-      fx:S=>S.flags.minaOutOfCouncil=1, go:'c_open' },
+      fx:S=>S.flags.minaOutOfCouncil=1, go:'rk_corrupt4' },
     { t:'Keep Mina in the room. She is the author of the Dossier and the sharpest of you; you cannot fight blind AND deaf. Risk that he hears — and hope you are faster than the leak.', pre:'keep your best mind — and the door open', cls:'share',
       council:true, learn:['doc_hypnosis','doc_flight'], share:'doc_hypnosis',
-      fx:S=>S.flags.minaKept=1, go:'c_open' },
+      fx:S=>S.flags.minaKept=1, go:'rk_corrupt4' },
   ]},
 
 });

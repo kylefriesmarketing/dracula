@@ -228,6 +228,33 @@ borgo(r){ return G('bo',[[0,'#241422'],[.35,'#3a1a20'],[.7,'#7a3020'],[1,'#2a101
       `<line x1="10" y1="-6" x2="22" y2="-20" stroke="${BONE}" stroke-width="1.6" opacity=".75"/></g>`;}).join('')
   +bats(r,3,'#0a0608')
   +frame();},
+crate(r){ return G('cr',[[0,'#0e0b10'],[.5,'#161018'],[1,'#0e0a0c']])+rect(0,0,W,H,'url(#cr)')
+  /* a rainy Whitby window, cold night behind */
+  +`<g transform="translate(600,60)"><rect x="0" y="0" width="180" height="230" fill="#0c1020"/>`
+  +RG('cw',[[0,MOON,.4],[1,'#000',0]])+`<rect x="0" y="0" width="180" height="230" fill="url(#cw)"/>`
+  +rect(86,0,5,230,'#05060c')+rect(0,110,180,5,'#05060c')+`</g>`
+  +Array.from({length:16},(_,i)=>{const x=600+r()*180;return `<line x1="${x}" y1="${60+r()*40}" x2="${x-6}" y2="${120+r()*80}" stroke="#4a5872" stroke-width="1" opacity=".4"/>`;}).join('')
+  +RG('crlamp',[[0,CANDLE,.55],[.5,CANDLE,.2],[1,'#000',0]])+circ(360,250,240,'url(#crlamp)')
+  /* the desk + the open crate spilling papers */
+  +rect(60,360,660,70,'#241610')+rect(60,352,660,12,'#3a2416')
+  +`<g transform="translate(300,300)"><path d="M-80,60 l160,0 l-14,-90 l-132,0 z" fill="#2a1a10"/><path d="M-80,60 l-16,-14 l0,-84 l16,10 z" fill="#1c120a"/><path d="M-94,-38 l14,10 l160,0 l-12,-16 l-150,0 z" fill="#34210f"/>`
+  +Array.from({length:5},(_,i)=>`<rect x="${-60+i*8}" y="${-30-i*4}" width="60" height="40" fill="#e6dcc2" opacity=".9" transform="rotate(${(r()-.5)*16} ${-30+i*8} ${-10-i*4})"/>`).join('')+`</g>`
+  +candleFlame(150,360,1.1)
+  +drip(360,150,20)
+  +frame();},
+ritual(r){ return G('ri',[[0,'#120809'],[.5,'#1e0d10'],[1,'#0c0608']])+rect(0,0,W,H,'url(#ri)')
+  /* a single strong lamp cone onto one manuscript */
+  +`<path d="M360,0 L300,500 L620,500 L560,0 Z" fill="#2a1c10" opacity=".18"/>`
+  +RG('rilamp',[[0,'#ffe6a8',.7],[.5,CANDLE,.28],[1,'#000',0]])+circ(450,300,220,'url(#rilamp)')
+  +rect(120,380,660,60,'#241610')+rect(120,372,660,12,'#3a2416')
+  /* the manuscript, red seeping from its edges */
+  +`<g transform="translate(450,330)"><rect x="-90" y="-40" width="180" height="80" fill="#e8dcc2"/><rect x="-90" y="-40" width="180" height="80" fill="none" stroke="#b0a488" stroke-width="1.5"/>`
+  +Array.from({length:7},(_,k)=>`<line x1="-78" y1="${-30+k*9}" x2="78" y2="${-30+k*9}" stroke="${k%3===1?'#b31f2b':'#6a5a44'}" stroke-width="${k%3===1?1.6:1}" opacity="${k%3===1?.9:.55}"/>`).join('')
+  +`</g>`
+  +RG('riblood',[[0,BLOOD,.6],[1,'#000',0]])+`<ellipse cx="450" cy="372" rx="130" ry="14" fill="url(#riblood)"/>`
+  +drip(390,368,26)+drip(510,368,20)
+  +candleFlame(700,360,1.2)
+  +frame();},
 };
 /* the ending arts reuse scene painters; a couple of aliases */
 P.wake=P.dossier;

@@ -62,6 +62,8 @@ kbd{font-family:var(--sans);font-size:.85em;background:#1c1013;border:1px solid 
   text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 46px rgba(179,31,43,.4)}
 .title-sub{font-family:var(--sans);font-size:12.5px;letter-spacing:.46em;text-transform:uppercase;
   color:var(--blood-lt);margin-top:.5em;padding-left:.46em}
+.title-tagline{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--bone-dim);
+  margin-top:.9em;letter-spacing:.02em;text-shadow:0 0 10px rgba(179,31,43,.3)}
 .title-song{font-size:14.5px;color:var(--bone-dim);margin-top:1.4em;max-width:600px;line-height:1.75;
   min-height:1em;font-style:italic}
 .title-song .verse{display:block;margin:.15em 0}
@@ -181,6 +183,35 @@ kbd{font-family:var(--sans);font-size:.85em;background:#1c1013;border:1px solid 
 .cal-strip{display:block}
 .cal-mode{font-family:var(--sans);font-size:8px;letter-spacing:.18em;text-transform:uppercase}
 .cal-mode.night{color:var(--moon)} .cal-mode.day{color:var(--candle)}
+
+/* THE RED INK — corruption meter (the signature instrument) */
+.redink-row{display:flex;flex-direction:column;align-items:flex-end;gap:3px;width:100%}
+.ri-head{display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:8px}
+.ri-lab{font-family:var(--sans);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-dim)}
+.frac{font-family:var(--sans);font-size:8px;letter-spacing:.1em;color:var(--blood-lt);opacity:.9}
+.ri-bar{width:98px;height:7px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.ri-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blood-dk),var(--blood));
+  transition:width .6s ease;box-shadow:0 0 6px rgba(179,31,43,.5)}
+.redink-row.mid .ri-fill{background:linear-gradient(90deg,var(--blood),var(--blood-lt))}
+.redink-row.mid .ri-lab{color:var(--blood-lt)}
+.redink-row.high .ri-fill{background:linear-gradient(90deg,var(--blood-lt),#f06a70);animation:inkPulse 1.5s infinite}
+.redink-row.high .ri-lab{color:#f06a70}
+@keyframes inkPulse{50%{opacity:.55}}
+
+/* the Editor's four stats, compact */
+.stats-row{display:flex;gap:8px;align-items:center}
+.stat{font-family:var(--sans);font-size:10px;color:var(--bone-dim);display:inline-flex;align-items:baseline;gap:1px}
+.stat b{font-size:8px;letter-spacing:.06em;color:var(--faith);font-weight:700}
+
+/* red-ink corruption inside a document — the altered text */
+#node-text .ink{color:var(--blood-lt);font-style:italic;text-shadow:0 0 7px rgba(179,31,43,.45)}
+#node-text del.ink-old,#node-text .ink-old{color:var(--faint);text-decoration:line-through;
+  text-decoration-color:rgba(179,31,43,.7);font-style:normal}
+/* a Red Ink beat: the panel bleeds crimson */
+#game-screen.inkbeat #text-panel{border-color:rgba(179,31,43,.55);
+  box-shadow:0 22px 60px rgba(0,0,0,.66),0 0 0 1px rgba(179,31,43,.28),inset 0 0 60px rgba(120,10,16,.14)}
+#game-screen.inkbeat #region-name{color:#f06a70}
+#game-screen.inkbeat #node-title::after{background:linear-gradient(90deg,transparent,#f06a70,transparent)}
 
 /* FAITH — pale-gold candle pips */
 .gauge-row{display:flex;align-items:center;gap:6px}

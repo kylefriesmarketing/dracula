@@ -136,13 +136,13 @@ j_escape:{ region:'castle', narrator:'jonathan', day:10, phase:'night', title:'T
     { t:'First — find where he sleeps by day, and look your host in his gorged, sleeping face before you run. Know for certain what you are telling the world about.', pre:'see it with your own eyes',
       req:(S)=>S.faith>=2, learn:'doc_wall', fx:S=>{S.flags.escaped=1;S.flags.sawHimSleep=1;}, go:'j_out' },
     { t:'Wait. Rescue may come; the firm will wire; a solicitor does not fling himself off a castle in the night. Surely there is a sane way home.', pre:'the reasonable death', cls:'reason',
-      req:(S)=>S.faith<2, end:'e_castle' },
+      req:(S)=>S.faith<2, go:'o_castle' },
   ]},
 j_out:{ region:'castle', narrator:'jonathan', day:11, phase:'day', title:'A Head of White Hair',
   text:S=>`You do not remember most of it — the wall, the river, the miles of forest, the fever that took you at last in a hospital of the Sisters at Buda-Pesth where you lay for six weeks calling out things that made the good nurses cross themselves. ${S.flags.sawHimSleep?'You remember one thing with dreadful clarity: his face in the box at rest, bloated and young with fed blood, the mouth still smiling, and your own hand raising a shovel and not — quite — being able to bring it down.':'You remember the drop, and the cold, and then nothing you will let yourself keep.'}\n\nWhen the letter reaches her, Mina comes across a continent to the strange hospital and marries you in its chapel, and reads, at your bedside, the shorthand journal you thrust at her — <em>make of it what you will, only never let me hide it from you.</em> Your hair has gone white at the temples. You are out. You are alive.\n\nBut the boxes sailed while you climbed. Fifty graves are already crossing the sea to a house you sold him, and only you and a schoolmistress on the far side of Europe know it. The record has begun. Now it must find the others.`,
   choices:[
     { t:'Give Mina the journal, all of it, and let her begin to make it into something the world could be made to believe.', pre:'hand the first pages to the author', cls:'faith',
-      faith:1, share:['doc_harker','doc_glass'], fx:S=>{S.narrator='mina';S.flags.handedOff=1;}, go:'m_whitby' },
+      faith:1, share:['doc_harker','doc_glass'], fx:S=>{S.narrator='mina';S.flags.handedOff=1;}, go:'rk_corrupt1' },
   ]},
 
 /* ======================================================================
@@ -189,7 +189,7 @@ a3_bridge:{ region:'whitby', narrator:'mina', day:17, phase:'day', title:'The Re
   text:S=>`The summer breaks up the way summers do. Jonathan’s letter comes at last from a hospital of good Sisters in Buda-Pesth — alive, ill, changed — and you go to him across a continent, and marry him in the chapel there, and read the terrible shorthand journal he presses on you. ${S.flags.minaTestified?'And because you wrote down what you saw at the churchyard seat, you carry east with you a suspicion the shape of a key.':'You did not write down what you truly saw at the seat. You carry east with you only a wife’s fear and a safety-pin’s worth of denial.'}\n\nLucy goes home to Hillingham, and to her mother, and to the good weak heart that runs in the women of her family. She is engaged; she should be happy; she is fading. Her old suitor Dr. John Seward — who runs a lunatic asylum out at Purfleet, hard by a derelict estate called Carfax — is sent for, and is baffled, and does the one wise thing a baffled man can do.\n\nHe wires his old teacher in Amsterdam. The record is about to gain its two most important keepers: a scientist who will not lie to himself, and the man who taught him how.`,
   choices:[
     { t:'Hand the whole record forward — Jonathan’s journal, the log, the seat — toward the men who can act on it. Let the papers begin to find each other.', pre:'the documents seek their band', cls:'faith',
-      faith:1, fx:S=>{S.narrator='seward';S.flags.act3=1;}, go:'s_lucy_open' },
+      faith:1, fx:S=>{S.narrator='seward';S.flags.act3=1;}, go:'rk_corrupt2' },
   ]},
 
 };

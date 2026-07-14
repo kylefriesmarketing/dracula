@@ -26,6 +26,8 @@ const CFG = {
   chase:   { noise:'wind', nf:['bandpass',380,.5],root:35, drone:[0,7],     wolves:1, drive:1 },
   sea:     { noise:'sea',  nf:['lowpass',420,.8], root:36, drone:[0,7,12],  bells:1 },
   borgo:   { noise:'wind', nf:['bandpass',300,.5],root:38, drone:[0,7],     wolves:1, resolve:1 },
+  crate:   { noise:'wind', nf:['lowpass',420,.7], root:38, drone:[0,7],     warm:1, type:1 },
+  ritual:  { noise:'none', nf:['lowpass',300,.8], root:34, drone:[0,1,7],   organ:1, deep:1 },
 };
 const midiHz=m=>440*Math.pow(2,(m-69)/12);
 

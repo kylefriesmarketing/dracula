@@ -55,7 +55,7 @@ c_race:{ region:'chase', narrator:'band', day:38, phase:'night', title:'The Race
   choices:(S)=>{
     if(S.infection.level>=6) return [
       { t:'She is gone before you reach him — the trance does not end at dusk, and the eyes that open are not hers.', pre:'the compass becomes the north', cls:'blood',
-        fx:S=>{S.flags.minaTurned=1; if(!S.lost.includes('mina'))S.lost.push('mina');}, end:'e_minaKing' },
+        fx:S=>{S.flags.minaTurned=1; if(!S.lost.includes('mina'))S.lost.push('mina');}, go:'o_minaking' },
     ];
     return [
       { t:'Read the ground through her one last time, believe what she gives you, and drive all three parties onto the Borgo road to meet the cart before sunset.', pre:'the last readings; the final road', cls:'faith',
@@ -70,16 +70,16 @@ c_borgo:{ region:'borgo', narrator:'band', day:40, phase:'day', title:'The Last 
       { t:'The whole band at once — Jonathan’s kukri and Quincey’s bowie together at throat and heart in the same breath, and the others close around Quincey’s flank to keep the drivers’ knives off him.', pre:'take the box together; guard the Texan', cls:'faith',
         fx:S=>{ S.flags.countDestroyed=1; S.boxes.sterilized=50;
           if(S.infection.level<6){S.flags.minaClean=1;} S.flags.quinceyGuarded=1; },
-        end:(S)=> (S.flags.lucyLived && S.flags.minaClean && !S.lost.includes('lucy') && !S.lost.includes('quincey')) ? 'e_none' : 'e_pass' });
+        go:(S)=> (S.flags.lucyLived && S.flags.minaClean && !S.lost.includes('lucy') && !S.lost.includes('quincey')) ? 'o_none' : 'o_pass' });
     out.push(
       { t:'Strike NOW, whatever the cost — throat and heart before the last ray leaves the peaks, and let the drivers’ knives fall where they fall.', pre:'end him; count the price after', cls:'blood',
         fx:S=>{ S.flags.countDestroyed=1; S.boxes.sterilized=Math.min(50,S.boxes.sterilized+1);
           if(S.infection.level<6){S.flags.minaClean=1;}
           if(!S.lost.includes('quincey'))S.lost.push('quincey'); },
-        end:'e_pass' });
+        go:'o_pass' });
     if(S.faith<4 || S.boxes.sterilized<40) out.push(
       { t:'You are half a step too slow, and too few, and too little of his cursed earth denied him — the last of the sun slides off the peaks before the lid comes up, and the thing inside opens its eyes at full strength, on its own ground, in the dark.', pre:'under-prepared; the light loses the race', cls:'reason',
-        fx:S=>{S.flags.countEscaped=1;S.flags.countDormant=1;}, end:'e_endures' });
+        fx:S=>{S.flags.countEscaped=1;S.flags.countDormant=1;}, go:'o_endures' });
     return out;
   }},
 
@@ -153,7 +153,7 @@ window.DEEDS = [
     check:(S)=>!!S.flags.minaOutOfCouncil && !(S.flags.leakCount>=1) },
   { id:'all_fifty', name:'All Fifty Boxes',
     note:'Sanctify every last crate of his cursed earth — the nine at Carfax, the scattered lairs, the box on the cart. Leave him nowhere in the world to lie down.',
-    check:(S,P,endId)=>(endId==='e_pass'||endId==='e_none') && S.boxes.sterilized>=50 },
+    check:(S)=>!!S.flags.countDestroyed && S.boxes.sterilized>=50 },
   { id:'quincey_lived', name:'The Texan Rode Home',
     note:'Guard Quincey Morris’s flank through the last charge and bring him down the mountain alive — the death the book was surest of, refused.',
     check:(S,P,endId)=>!!S.flags.quinceyGuarded && !S.lost.includes('quincey') },
@@ -161,10 +161,10 @@ window.DEEDS = [
     note:'Destroy the Count before the turning completed, and watch the brand of the Host clear from Mina’s brow to clean skin. Cleansed, whole, hers.',
     check:(S)=>!!S.flags.minaClean },
   { id:'no_one_lost', name:'The Whole Band Home',
-    note:'Bring every lamp down the Borgo Pass still lit — Lucy saved, Mina cleansed, Quincey alive, no grave to note. The grail. The book could not.',
-    check:(S,P,endId)=>endId==='e_none' },
-  { id:'record_kept', name:'The Record Kept',
-    note:'Past the last page: seven years on, a child named Quincey, and the monstrous papers kept not as proof but as remembrance. We ask none to believe us.',
-    check:(S,P,endId)=>endId==='e_record' },
+    note:'Reconstruct the hunt whole — Lucy saved, Mina cleansed, Quincey alive, no grave to note. The honest book the hunters themselves could not achieve.',
+    check:(S)=>!!S.flags.huntGrail },
+  { id:'whole_record', name:'The Whole Record',
+    note:'Assemble nearly every scattered paper of the hunt into one manuscript — two dozen documents, set in order, the shape of the thing made plain.',
+    check:(S)=>Object.keys(S.dossier.docs).length>=24 },
 ];
 })();
